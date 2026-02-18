@@ -1,60 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Attendance</title>
-    <style>
-        body { font-family: sans-serif; display: flex; justify-content: center; padding: 20px; background-color: #f4f4f9; }
-        form { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
-        input, select, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        button { background-color: #4CAF50; color: white; border: none; cursor: pointer; font-weight: bold; }
-        button:hover { background-color: #45a049; }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 1rem; }
+    .btn { background:#0078d4;color:#fff;padding:.4rem .8rem;border-radius:4px;text-decoration:none; }
+  </style>
 </head>
 <body>
+  <h1>Hello, HTML</h1>
+  <p>This is a paragraph. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">Learn more</a>.</p>
 
-<form id="attendanceForm">
-    <h3>Attendance Entry</h3>
-    <input type="text" name="rollNumber" placeholder="Roll Number" required>
-    <input type="text" name="studentName" placeholder="Student Name" required>
-    <input type="text" name="semester" placeholder="Semester (e.g. 4th)" required>
-    <input type="text" name="session" placeholder="Session (e.g. 2023-27)" required>
-    <input type="date" name="date" required>
-    
-    <select name="attendance" required>
-        <option value="">--Select Attendance--</option>
-        <option value="Present">Present</option>
-        <option value="Absent">Absent</option>
-    </select>
+  <ul>
+    <li>List item 1</li>
+    <li>List item 2</li>
+  </ul>
 
-    <button type="submit" id="submitBtn">Submit to Sheets</button>
-</form>
+  <img src="https://via.placeholder.com/150" alt="placeholder">
 
-<script>
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbwtjzXWfBG5GQjYKFOEsf3Y3fcUpWf5CBAR_4wcUnXuqUaA8JyXvr_j6682cEYCXoc/exec';
-    const form = document.getElementById('attendanceForm');
-    const btn = document.getElementById('submitBtn');
+  <a class="btn" href="#more">Click me</a>
 
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        btn.disabled = true;
-        btn.innerHTML = "Sending...";
-
-        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-            .then(response => {
-                alert("Success! Data added to Google Sheet.");
-                btn.disabled = false;
-                btn.innerHTML = "Submit to Sheets";
-                form.reset(); // Clears the form for the next entry
-            })
-            .catch(error => {
-                alert("Error!");
-                btn.disabled = false;
-                btn.innerHTML = "Submit to Sheets";
-            });
+  <script>
+    document.querySelector('.btn').addEventListener('click', e => {
+      e.preventDefault();
+      alert('Button clicked');
     });
-</script>
-
+  </script>
 </body>
 </html>
